@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔓 HACKING IN PROGRESS...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: #0a0a0a;
+            border: 2px solid #00ff41;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 50px #00ff41, inset 0 0 50px #00ff41;
+            max-width: 800px;
+            width: 90%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px #00ff41, inset 0 0 20px #00ff41; }
+            50% { box-shadow: 0 0 60px #00ff41, inset 0 0 60px #00ff41; }
+            100% { box-shadow: 0 0 20px #00ff41, inset 0 0 20px #00ff41; }
+        }
+
+        .header {
+            color: #00ff41;
+            font-size: 28px;
+            text-align: center;
+            text-shadow: 0 0 20px #00ff41;
+            margin-bottom: 20px;
+            animation: glitch 0.5s infinite;
+        }
+
+        @keyframes glitch {
+            0% { opacity: 1; transform: translateX(0); }
+            25% { opacity: 0.8; transform: translateX(-2px); }
+            75% { opacity: 0.9; transform: translateX(2px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .terminal {
+            background: #000000;
+            border: 1px solid #00ff41;
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+            font-size: 14px;
+            color: #00ff41;
+            margin: 20px 0;
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .terminal::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        .terminal::-webkit-scrollbar-thumb {
+            background: #00ff41;
+            border-radius: 10px;
+        }
+
+        .line {
+            margin: 3px 0;
+            opacity: 0;
+            animation: fadeIn 0.1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .success {
+            color: #00ff41;
+            font-weight: bold;
+            text-shadow: 0 0 20px #00ff41;
+        }
+
+        .error {
+            color: #ff0040;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #1a1a1a;
+            border: 1px solid #00ff41;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff41, #00ff88);
+            width: 0%;
+            transition: width 0.3s;
+            box-shadow: 0 0 20px #00ff41;
+            position: relative;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #000000;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 1;
+        }
+
+        .status {
+            color: #00ff41;
+            text-align: center;
+            font-size: 18px;
+            margin: 10px 0;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        .result {
+            text-align: center;
+            font-size: 24px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: reveal 0.5s forwards;
+        }
+
+        @keyframes reveal {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            color: #00ff41;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .warning {
+            color: #ffaa00;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .header { font-size: 20px; }
+            .terminal { height: 200px; font-size: 12px; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">🔓 SYSTEM HACK INITIATED</div>
+        
+        <div class="status" id="status">⚡ CONNECTING TO TARGET...</div>
+        
+        <div class="terminal" id="terminal"></div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+        </div>
+        
+        <div class="result" id="result">
+            🎯 <span style="color: #00ff41; text-shadow: 0 0 30px #00ff41;">ACCESS GRANTED!</span><br>
+            <span style="font-size: 16px;">Password: <span id="password">SECRET_HACK_123</span></span>
+        </div>
+        
+        <div class="stats">
+            <span id="attempts">Attempts: 0</span>
+            <span id="time">Time: 0s</span>
+            <span id="speed">Speed: 0 p/s</span>
+        </div>
+        
+        <div class="warning">⚠️ UNAUTHORIZED ACCESS DETECTED - SYSTEM LOCKDOWN IN 3...2...1...</div>
+    </div>
+
+    <script>
+        // ============================================
+        // ALL JAVASCRIPT HERE (No separate file needed)
+        // ============================================
+        
+        const terminal = document.getElementById('terminal');
+        const progress = document.getElementById('progress');
+        const progressText = document.getElementById('progressText');
+        const status = document.getElementById('status');
+        const result = document.getElementById('result');
+        const password = document.getElementById('password');
+        const attemptsSpan = document.getElementById('attempts');
+        const timeSpan = document.getElementById('time');
+        const speedSpan = document.getElementById('speed');
+
+        // Hacking phrases
+        const hackingPhrases = [
+            'Cracking RSA encryption...',
+            'Bypassing firewall...',
+            'Injecting payload...',
+            'Scanning ports 1-65535...',
+            'Decrypting SSL traffic...',
+            'Evading IDS...',
+            'Exploiting CVE-2024-XXXX...',
+            'Extracting password hashes...',
+            'Running brute force attack...',
+            'Attempting SQL injection...',
+            'Hijacking session token...',
+            'Bypassing 2FA...',
+            'Accessing shadow file...',
+            'Cracking NTLM hash...',
+            'Performing MITM attack...',
+            'Decoding base64 payload...',
+            'Breaking AES-256 encryption...',
+            'Spoofing MAC address...',
+            'ARP poisoning in progress...',
+            'DNS cache poisoning...'
+        ];
+
+        let attempts = 0;
+        let startTime = Date.now();
+        let speed = 0;
+
+        function addLog(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = 'line';
+            const color = type === 'success' ? '#00ff41' : 
+                         type === 'error' ? '#ff0040' : '#00ff41';
+            line.style.color = color;
+            line.textContent = '> ' + message;
+            terminal.appendChild(line);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function getRandomPhrase() {
+            return hackingPhrases[Math.floor(Math.random() * hackingPhrases.length)];
+        }
+
+        function getRandomHash() {
+            const chars = 'abcdef0123456789';
+            let hash = '';
+            for (let i = 0; i < 32; i++) {
+                hash += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return hash;
+        }
+
+        function getRandomHex() {
+            const chars = '0123456789ABCDEF';
+            let hex = '';
+            for (let i = 0; i < 8; i++) {
+                hex += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return hex;
+        }
+
+        function getRandomIP() {
+            return Math.floor(Math.random() * 255) + '.' + 
+                   Math.floor(Math.random() * 255) + '.' + 
+                   Math.floor(Math.random() * 255) + '.' + 
+                   Math.floor(Math.random() * 255);
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function startHack() {
+            // Initial setup
+            addLog('🔍 Initializing penetration test...', 'info');
+            await sleep(500);
+            
+            addLog('📡 Target IP: ' + getRandomIP(), 'info');
+            await sleep(400);
+            
+            addLog('🔐 Target OS: Linux ' + (Math.floor(Math.random() * 5) + 1) + '.x', 'info');
+            await sleep(300);
+            
+            // Progress bar simulation
+            let progressValue = 0;
+            const totalSteps = 180; // ~3 minutes
+            
+            for (let i = 0; i < totalSteps; i++) {
+                // Update progress
+                progressValue = (i / totalSteps) * 100;
+                progress.style.width = progressValue + '%';
+                progressText.textContent = Math.floor(progressValue) + '%';
+                
+                // Update attempts
+                attempts += Math.floor(Math.random() * 50) + 10;
+                attemptsSpan.textContent = 'Attempts: ' + attempts.toLocaleString();
+                
+                // Update time
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                timeSpan.textContent = 'Time: ' + elapsed + 's';
+                
+                // Update speed
+                speed = Math.floor(attempts / (elapsed + 1));
+                speedSpan.textContent = 'Speed: ' + speed.toLocaleString() + ' p/s';
+                
+                // Random log entries
+                if (i % 2 === 0) {
+                    const phrase = getRandomPhrase();
+                    const hash = getRandomHash();
+                    addLog(phrase + ' [ID: ' + hash.slice(0, 8) + ']', 'info');
+                }
+                
+                if (i % 5 === 0) {
+                    addLog('📊 Packets sent: ' + (Math.floor(Math.random() * 999) + 1), 'info');
+                }
+                
+                if (i % 7 === 0) {
+                    addLog('⚠️ Found open port: ' + (Math.floor(Math.random() * 1000) + 1024), 'error');
+                }
+                
+                if (i % 11 === 0) {
+                    addLog('🔑 Attempting credential: admin:' + getRandomHex(), 'info');
+                }
+                
+                if (i % 13 === 0) {
+                    addLog('🔄 ROT' + (Math.floor(Math.random() * 13) + 1) + ' decryption in progress...', 'info');
+                }
+                
+                if (i % 17 === 0) {
+                    addLog('💻 CPU usage: ' + (Math.floor(Math.random() * 40) + 60) + '%', 'info');
+                }
+                
+                // Milestone messages
+                if (i === Math.floor(totalSteps * 0.1)) {
+                    addLog('🎯 Found vulnerability in Apache 2.4.x!', 'success');
+                    status.textContent = '💀 EXPLOITING VULNERABILITY...';
+                }
+                
+                if (i === Math.floor(totalSteps * 0.25)) {
+                    addLog('🔓 Gaining shell access...', 'success');
+                    status.textContent = '🔓 SHELL ACCESS OBTAINED';
+                }
+                
+                if (i === Math.floor(totalSteps * 0.40)) {
+                    addLog('📁 Accessing /etc/passwd...', 'success');
+                    addLog('   Found 12 user accounts', 'info');
+                    status.textContent = '📂 EXTRACTING USER DATA';
+                }
+                
+                if (i === Math.floor(totalSteps * 0.55)) {
+                    addLog('🔐 Found password hash for root!', 'success');
+                    addLog('   Hash: $6$' + getRandomHex() + '$' + getRandomHex() + getRandomHex(), 'info');
+                    status.textContent = '⚡ CRACKING PASSWORD HASH';
+                }
+                
+                if (i === Math.floor(totalSteps * 0.70)) {
+                    addLog('💎 Starting dictionary attack...', 'info');
+                    addLog('   Wordlist loaded: rockyou.txt (14,344,391 words)', 'info');
+                    status.textContent = '📖 DICTIONARY ATTACK IN PROGRESS';
+                }
+                
+                if (i === Math.floor(totalSteps * 0.85)) {
+                    addLog('🔥 Brute force attack in progress...', 'info');
+                    addLog('   Character set: a-z, A-Z, 0-9, !@#$%^&*', 'info');
+                    status.textContent = '⚡ BRUTE FORCE ATTACK';
+                }
+                
+                if (i === totalSteps - 1) {
+                    // Final success!
+                    addLog('✅ PASSWORD FOUND!', 'success');
+                    addLog('   Password: SECRET_HACK_123', 'success');
+                    status.textContent = '🎉 ACCESS GRANTED!';
+                    
+                    // Generate random password
+                    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+                    let pwd = '';
+                    for (let j = 0; j < 12; j++) {
+                        pwd += chars[Math.floor(Math.random() * chars.length)];
+                    }
+                    password.textContent = pwd;
+                    
+                    // Show result
+                    result.classList.add('show');
+                    
+                    // Final messages
+                    addLog('🚀 SYSTEM COMPROMISED SUCCESSFULLY!', 'success');
+                    addLog('👤 Admin access granted', 'success');
+                    addLog('📊 Data exfiltration complete', 'success');
+                    
+                    status.textContent = '💀 SYSTEM HACKED - LOCKDOWN IN 60 SECONDS';
+                }
+                
+                // Random delay
+                await sleep(50 + Math.random() * 150);
+            }
+        }
+
+        // Start the hack
+        startHack();
+
+        // Auto-scroll terminal
+        setInterval(() => {
+            terminal.scrollTop = terminal.scrollHeight;
+        }, 100);
+    </script>
+</body>
+</html>
